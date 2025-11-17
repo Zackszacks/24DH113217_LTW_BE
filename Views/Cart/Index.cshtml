@@ -1,0 +1,132 @@
+﻿@model WebApplication1.Models.ViewModel.Cart
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <link rel="stylesheet" href="~/Content/Cart.css" />
+</head>
+
+<h2>GIỎ HÀNG</h2>
+<div class="shoppingcart">
+
+    @if (!Model.Items.Any())
+    {
+        <p>Bạn chưa có sản phẩm nào trong giỏ.</p>
+    }
+    else
+    {
+        <div class="cart-section">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="2">Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.ProductImage" alt="@item.ProductName" />
+                            </td>
+
+                            <td>@item.ProductName</td>
+
+                            <!-- Cập nhật số lượng -->
+                            <td>
+                                @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post))
+                                {
+                                    <input type="hidden" name="id" value="@item.ProductID" />
+
+                                    <button type="button"
+                                            onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity - 1)"
+                                            style="width:30px">
+                                        -
+                                    </button>
+
+                                    <input type="number"
+                                           min="1"
+                                           name="quantity"
+                                           value="@item.Quantity"
+                                           readonly
+                                           style="width:50px; text-align:center;" />
+
+                                    <button type="button"
+                                            onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity + 1)"
+                                            style="width:30px">
+                                        +
+                                    </button>
+                                }
+                            </td>
+
+                            <td>@item.UnitPrice.ToString("N0") đ</td>
+                            <td>@item.TotalPrice.ToString("N0") đ</td>
+
+                            <td>
+                                <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductID })">
+                                    🗑️
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tổng tiền -->
+        <div class="cart-section">
+            <div>
+                <strong>
+                    Tổng giá trị:
+                    <span style="color:red;">
+                        @Model.TotalValue().ToString("N0") đ
+                    </span>
+                </strong>
+            </div>
+
+            <div style="margin-top:10px;">
+                @Html.ActionLink("Thanh toán", "Checkout", "Cart", null,
+                    new { @class = "btn btn-danger cart-button" })
+            </div>
+        </div>
+
+        <!-- Nút tiếp tục -->
+        <div>
+            @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home",
+                null, new { @class = "btn btn-warning cart-button" })
+        </div>
+    }
+</div>
+
+<!-- SCRIPT CẬP NHẬT SỐ LƯỢNG -->
+<script>
+    function cartUpdateQuantity(id, newQuantity) {
+        if (newQuantity < 1) return;
+
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity", "Cart")';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'hidden';
+        quantityInput.name = 'quantity';
+        quantityInput.value = newQuantity;
+        form.appendChild(quantityInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>

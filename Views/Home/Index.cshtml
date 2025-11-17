@@ -1,0 +1,24 @@
+﻿@model WebApplication1.Models.ViewModel.HomeVM
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <link rel="stylesheet" href="~/Content/Home.css" />
+</head>
+
+<div class="home-wrapper">
+
+    <!-- SẢN PHẨM NỔI BẬT (slider) -->
+    <h3>Sản phẩm nổi bật</h3>
+    @Html.Partial("_FeaturedProducts", Model.FeaturedProducts)
+
+    <hr />
+
+    <!-- DANH SÁCH SẢN PHẨM (ít người mua nhất hoặc sản phẩm mới) -->
+    <h3>Sản phẩm mới</h3>
+
+    @Html.Partial("_ProductList", Model.ProductList)
+</div>

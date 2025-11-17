@@ -1,0 +1,109 @@
+﻿@model WebApplication1.Models.ViewModel.ProductDetailVM
+
+@{
+    ViewBag.Title = "Chi tiết";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <link rel="stylesheet" href="~/Content/Product.css" />
+</head>
+
+<div class="product-detail-wrapper">
+
+    <!-- THÔNG TIN SẢN PHẨM + PHẦN CHỌN MUA -->
+    <div class="product-main">
+        <div class="pd-left">
+            <img src="@Url.Content(Model.Product.ProductImage ?? "/Content/images/no-image.png")"
+                 alt="@Model.Product.ProductName" />
+        </div>
+
+        <div class="pd-right">
+            <h2>@Model.Product.ProductName</h2>
+
+            <div class="pd-price">
+                @String.Format("{0:N0} đ", Model.Product.ProductPrice)
+            </div>
+
+            <div class="pd-meta">
+                <span>Còn lại: <strong>@Model.Product.AvailableStock</strong></span> |
+                <span>Đã bán: <strong>@Model.SoldQuantity</strong></span>
+            </div>
+
+            <p class="pd-desc">
+                @Model.Product.ProductDetail
+            </p>
+
+            @* PHẦN CHỌN MUA *@
+            @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post, new { @class = "buy-form" }))
+            {
+                @Html.Hidden("productId", Model.Product.ProductID)
+
+                <div class="pd-qty-row">
+                    <label for="qty">Số lượng:</label>
+                    <input type="number"
+                           id="qty"
+                           name="quantity"
+                           value="@Model.Quantity"
+                           min="1"
+                           max="@Model.Product.AvailableStock" />
+                </div>
+
+                <div class="pd-total-row">
+                    <span id="totalPrice"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Thêm vào giỏ
+                </button>
+            }
+
+            <p class="pd-cart-note">
+                Sau khi thêm vào giỏ, bạn có thể nhấn icon
+                <i class="fa-solid fa-cart-shopping"></i> trên thanh menu để
+                chuyển sang trang Giỏ hàng.
+            </p>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- SẢN PHẨM TƯƠNG TỰ (slider) -->
+    <h3>Sản phẩm tương tự</h3>
+    @Html.Partial("_SimilarProducts", Model.SimilarProducts)
+
+    <hr />
+
+    <!-- TOP DEALS (bán chạy) -->
+    <h3>Top Deals</h3>
+    @Html.Partial("_TopDeals", Model.TopDeals)
+</div>
+
+@section scripts {
+    <script>
+        (function () {
+            var unitPrice = @Model.Product.ProductPrice.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var qtyInput = document.getElementById('qty');
+            var totalSpan = document.getElementById('totalPrice');
+            var maxQty = @Model.Product.AvailableStock;
+
+            function formatVND(n) {
+                return n.toLocaleString('vi-VN') + " đ";
+            }
+
+            function updateTotal() {
+                var q = parseInt(qtyInput.value || "1");
+                if (isNaN(q) || q < 1) q = 1;
+                if (q > maxQty) q = maxQty;
+                qtyInput.value = q;
+
+                var total = q * unitPrice;
+                totalSpan.textContent = "Tạm tính: " + formatVND(total);
+            }
+
+            if (qtyInput && totalSpan) {
+                qtyInput.addEventListener('input', updateTotal);
+                updateTotal();
+            }
+        })();
+    </script>
+}

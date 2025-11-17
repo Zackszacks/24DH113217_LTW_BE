@@ -1,0 +1,350 @@
+﻿@* Views/Shared/_Layout.cshtml *@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - MyStore</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* ========= HEADER SHOPEE ========= */
+        .shopee-header * {
+            box-sizing: border-box;
+        }
+
+        .shopee-header {
+            background: linear-gradient(to bottom, #f53d2d 0%, #f63);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Logo */
+        .logo {
+            flex-shrink: 0;
+        }
+
+            .logo img {
+                height: 50px;
+                width: auto;
+            }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 800px;
+        }
+
+        .search-form {
+            display: flex;
+            background: white;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #333;
+        }
+
+            .search-input::placeholder {
+                color: #999;
+            }
+
+        .search-button {
+            background: #fb5533;
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+            .search-button:hover {
+                background: #f94e2d;
+            }
+
+        /* Right Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Cart Icon */
+        .cart-link {
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+            .cart-link:hover {
+                opacity: 0.8;
+            }
+
+        /* Auth Links */
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .auth-links a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                transition: opacity 0.2s;
+            }
+
+                .auth-links a:hover {
+                    opacity: 0.8;
+                }
+
+            .auth-links .separator {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+        /* ========= THANH MENU DƯỚI HEADER ========= */
+        .main-nav {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+            .nav-inner > ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                gap: 15px;
+                align-items: center;
+                height: 44px;
+            }
+
+            .nav-inner li {
+                position: relative;
+            }
+
+            .nav-inner a {
+                display: block;
+                padding: 0 10px;
+                line-height: 44px;
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+            }
+
+                .nav-inner a:hover {
+                    color: #f53d2d;
+                }
+
+        /* Dropdown Category */
+        .category-dropdown {
+            position: relative;
+        }
+
+            /* Ẩn submenu mặc định */
+            .category-dropdown .category-menu {
+                display: none;
+                position: absolute;
+                top: 44px;
+                left: 0;
+                background: #fff;
+                min-width: 220px;
+                list-style: none;
+                margin: 0;
+                padding: 6px 0;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+                z-index: 9999;
+            }
+
+        .category-menu li a {
+            line-height: 1.4;
+            padding: 8px 14px;
+            white-space: nowrap;
+        }
+
+            .category-menu li a:hover {
+                background: #f5f5f5;
+                color: #f53d2d;
+            }
+
+        /* Hover vào li.category-dropdown thì mới show menu */
+        .category-dropdown:hover .category-menu {
+            display: block;
+        }
+
+
+        /* ========= NỘI DUNG CHÍNH ========= */
+        .body-content {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="shopee-header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="@Url.Action("Index", "Home", new { area = "" })">
+                    <img src="https://freelogopng.com/images/all_img/1656181621shopee-logo-white.png" alt="MyStore" />
+                </a>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                @* Search dùng Home/Index với searchTerm như HomeVM *@
+                <form class="search-form" action="@Url.Action("Index", "Home", new { area = "" })" method="get">
+                    <input type="text"
+                           class="search-input"
+                           name="searchTerm"
+                           placeholder="Tìm sản phẩm điện thoại..."
+                           value="@Request["searchTerm"]" />
+                    <button type="submit" class="search-button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="header-actions">
+                <!-- Cart -->
+                <a href="@Url.Action("Index", "Cart", new { area = "" })" class="cart-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+
+                <!-- Auth Links -->
+                <div class="auth-links">
+
+                    @if (Session["Username"] == null)
+                    {
+                        <!-- CHƯA ĐĂNG NHẬP -->
+                        <a href="@Url.Action("Register", "Account")">Đăng ký</a>
+                        <span class="separator">|</span>
+                        <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                    }
+                    else
+                    {
+                        <!-- ĐÃ ĐĂNG NHẬP -->
+                        <div class="dropdown" style="position: relative;">
+                            <a href="#" style="color:white;">
+                                <i class="fa-solid fa-circle-user" style="font-size:26px;"></i>
+                                <strong>@Session["Username"]</strong>
+                            </a>
+
+                            <ul style="
+                                position:absolute; top:36px; right:0;
+                                background:white; list-style:none;
+                                padding:0; margin:0;
+                                min-width:160px;
+                                box-shadow:0 2px 8px rgba(0,0,0,.2);
+                                border-radius:4px;
+                                display:none;
+                                z-index:999;
+                            " class="user-menu">
+
+                                <li>
+                                    <a href="@Url.Action("Profile","Customer")"
+                                       style="display:block; padding:10px; color:#333; text-decoration:none;">
+                                        Hồ sơ khách hàng
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="@Url.Action("History","Order")"
+                                       style="display:block; padding:10px; color:#333; text-decoration:none;">
+                                        Lịch sử mua hàng
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="@Url.Action("Logout","Account")"
+                                       style="display:block; padding:10px; color:#ff424e; text-decoration:none;">
+                                        Đăng xuất
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <script>
+            document.querySelector(".dropdown").addEventListener("mouseenter", function () {
+                this.querySelector(".user-menu").style.display = "block";
+            });
+            document.querySelector(".dropdown").addEventListener("mouseleave", function () {
+                this.querySelector(".user-menu").style.display = "none";
+            });
+                        </script>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- THANH MENU: HOME + DANH MỤC SẢN PHẨM DROPDOWN -->
+    <nav class="main-nav">
+        <div class="nav-inner">
+            <ul>
+                <li>
+                    <a href="@Url.Action("Index", "Home", new { area = "" })">Trang chủ</a>
+                </li>
+
+                @* Menu danh mục sản phẩm: trả về <li class="category-dropdown">... *@
+                @Html.Action("CategoryMenu", "Product")
+
+                <li>
+                    <a href="#">Khuyến mãi</a>
+                </li>
+                <li>
+                    <a href="#">Liên hệ</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG TRANG -->
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - MyStore</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

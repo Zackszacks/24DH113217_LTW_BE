@@ -1,0 +1,25 @@
+﻿@model List<WebApplication1.Models.Product>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên SP</th>
+            <th>Giá</th>
+            <th>Ảnh</th>
+            <th>Tình trạng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductName</td>
+                <td>@String.Format("{0:N0} đ", p.ProductPrice)</td>
+                <td><img src="@p.ProductImage" width="60" /></td>
+                <td style="color:red; font-weight:bold;">Hết hàng</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

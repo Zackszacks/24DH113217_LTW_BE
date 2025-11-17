@@ -1,0 +1,15 @@
+﻿@model IEnumerable<WebApplication1.Models.Category>
+
+<li class="category-dropdown">
+    <a href="#">Danh mục sản phẩm</a>
+    <ul class="category-menu">
+        @foreach (var c in Model)
+        {
+            <li>
+                <a href="@Url.Action("Category", "Product", new { id = c.CategoryID })">
+                    @c.CategoryName
+                </a>
+            </li>
+        }
+    </ul>
+</li>

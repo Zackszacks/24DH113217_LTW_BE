@@ -1,0 +1,17 @@
+﻿
+@model WebApplication1.Models.ViewModel.WarehouseVM
+@{
+    ViewBag.Title = "Warehouse";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Quản lý kho hàng</h2>
+
+<h3>Danh sách hàng tồn</h3>
+@Html.Partial("ProductInStock", Model.InStock)
+
+<hr/>
+
+<h3>Danh sách hàng cần nhập</h3>
+@Html.Partial("ProductOutOfStock", Model.OutOfStock)
+
+

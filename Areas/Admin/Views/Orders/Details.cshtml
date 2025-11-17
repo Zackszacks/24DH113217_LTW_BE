@@ -1,0 +1,109 @@
+﻿@model WebApplication1.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .invoice-wrapper {
+        max-width: 900px;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        padding: 24px 32px;
+        font-size: 14px;
+    }
+
+    .invoice-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+        .invoice-header h2 {
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    .invoice-meta {
+        text-align: right;
+        font-size: 13px;
+    }
+
+    .invoice-section-title {
+        font-weight: 600;
+        margin-top: 12px;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .invoice-two-cols {
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 16px;
+    }
+
+        .invoice-two-cols .block {
+            flex: 1;
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 10px 14px;
+        }
+
+    .invoice-total {
+        text-align: right;
+        margin-top: 10px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="invoice-wrapper">
+    <div class="invoice-header">
+        <div>
+            <h2>HÓA ĐƠN MUA HÀNG</h2>
+            <div>Mã đơn: <strong>@Model.OrderID</strong></div>
+        </div>
+        <div class="invoice-meta">
+            <div>Ngày đặt: <strong>@(Model.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "Không có")</strong></div>
+            <div>Trạng thái thanh toán: <strong>@Model.PaymentStatus</strong></div>
+            <div>Trạng thái xử lý: <strong>@Model.ProcessingStatus</strong></div>
+        </div>
+    </div>
+
+    <div class="invoice-two-cols">
+        <div class="block">
+            <div class="invoice-section-title">Thông tin khách hàng</div>
+            <div><strong>@Model.Customer?.CustomerName</strong></div>
+            <div>Tài khoản: @Model.Customer?.Username</div>
+            <div>Email: @Model.Customer?.CustomerEmail</div>
+            <div>Điện thoại: @Model.Customer?.CustomerPhone</div>
+        </div>
+        <div class="block">
+            <div class="invoice-section-title">Địa chỉ giao hàng</div>
+            <div>@Model.ShippingAddress</div>
+        </div>
+    </div>
+
+    <div class="invoice-section-title">Chi tiết đơn hàng</div>
+
+    @Html.Partial("~/Areas/Admin/Views/OrderDetails/_OrderDetailList.cshtml", Model.OrderDetails)
+
+    <div class="invoice-total">
+        Tổng tiền đơn hàng:
+        <span>@String.Format("{0:N0} đ", Model.TotalAmount)</span>
+    </div>
+
+    <div style="margin-top:20px;">
+        @Html.ActionLink("Quay lại danh sách đơn hàng", "Index", null, new { @class = "btn btn-default" })
+    </div>
+</div>

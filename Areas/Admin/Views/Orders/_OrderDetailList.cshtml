@@ -1,0 +1,26 @@
+﻿@model IEnumerable<WebApplication1.Models.OrderDetail>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            var price = d.UnitPrice;                    // decimal
+            var total = price * d.Quantity;             // decimal * int
+
+            <tr>
+                <td>@d.Product?.ProductName</td>
+                <td>@String.Format("{0:N0} đ", price)</td>
+                <td>@d.Quantity</td>
+                <td>@String.Format("{0:N0} đ", total)</td>
+            </tr>
+        }
+    </tbody>
+</table>

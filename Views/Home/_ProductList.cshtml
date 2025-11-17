@@ -1,0 +1,46 @@
+﻿@model PagedList.IPagedList<WebApplication1.Models.Product>
+@using PagedList.Mvc
+
+@if (Model == null || !Model.Any())
+{
+    <p>Không có sản phẩm để hiển thị.</p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var p in Model)
+        {
+            <div class="product-card">
+                <img src="@Url.Content(p.ProductImage ?? "/Content/images/no-image.png")"
+                     alt="@p.ProductName" />
+
+                <div class="p-name">@p.ProductName</div>
+                <div class="p-price">@String.Format("{0:N0} đ", p.ProductPrice)</div>
+                <div class="p-stock">Còn lại: @p.AvailableStock sản phẩm</div>
+
+                <div class="p-actions">
+                    @Html.ActionLink("Chi tiết", "Details", "Product",
+                        new { id = p.ProductID },
+                        new { @class = "btn btn-sm btn-outline-primary" })
+
+                    @Html.ActionLink("Mua ngay", "AddToCart", "Cart",
+                        new { productId = p.ProductID, quantity = 1 },
+                        new { @class = "btn btn-sm btn-success" })
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="pagination-container">
+        @Html.PagedListPager(
+            Model,
+            page => Url.Action("Index", "Home",
+                new
+                {
+                    page,
+                    searchTerm = ViewBag.SearchTerm,
+                    categoryId = ViewBag.CategoryID
+                }))
+    </div>
+}
+

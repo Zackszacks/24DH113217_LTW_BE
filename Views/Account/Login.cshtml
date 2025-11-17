@@ -1,0 +1,56 @@
+﻿@model WebApplication1.Models.ViewModel.LoginVM
+
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <link rel="stylesheet" href="~/Content/Login.css" />
+</head>
+
+<h2 style="text-align:center; margin-top:20px;">Đăng nhập</h2>
+
+@using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container" style="max-width:600px; margin-top:20px;">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- USERNAME -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Username, new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group" style="margin-top:15px;">
+            @Html.LabelFor(m => m.Password, new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-group" style="margin-top:20px;">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Đăng nhập" class="btn btn-info accountbtn" />
+                <br /><br />
+
+                <p>
+                    Bạn chưa có tài khoản?
+                    <a href="@Url.Action("Register", "Account")">Đăng ký ngay</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+}

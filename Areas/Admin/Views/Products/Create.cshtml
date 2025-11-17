@@ -1,0 +1,25 @@
+﻿@model WebApplication1.Models.Product
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success">THÊM SẢN PHẨM</h2>
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Xác nhận" class="btn btn-primary" />
+            @Html.ActionLink("Quay lại danh sách", "Index", null,
+                new { @class = "btn btn-primary" })
+        </div>
+        @Html.Partial("PVCreateEditProduct", Model)
+    </div>
+}
+
+

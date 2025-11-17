@@ -1,0 +1,72 @@
+﻿@model PagedList.IPagedList<WebApplication1.Models.UserAccount>
+@using PagedList.Mvc
+
+<head>
+    <style>
+        input[type=text] {
+            padding: 6px;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+        }
+
+        .btn-success {
+            margin-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Danh sách người quản trị</h2>
+<!-- Form tìm kiếm -->
+@using (Html.BeginForm("Index", "UserAccounts", FormMethod.Get, new { area = "Admin" }))
+{
+    <p>
+        Tìm theo tên đăng nhập:
+        @Html.TextBox("searchTerm", ViewBag.CurrentFilter as string, new { @class = "form-control", style = "display:inline-block; width:250px;" })
+        <input type="submit" value="Tìm kiếm" class="btn btn-primary" />
+    </p>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Quyền</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.UserRole</td>
+                <td>@user.RegisteredAt</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = user.Username }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = user.Username })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Phân trang -->
+<div class="pagination">
+    @Html.PagedListPager(
+        Model,
+        page => Url.Action("Index", new { page, searchTerm = Request.QueryString["searchTerm"] })
+    )
+</div>
+
+<!-- Nút thêm Admin -->
+<p>
+    @Html.ActionLink("Thêm người quản trị", "Create", null, new { @class = "btn btn-success" })
+</p>

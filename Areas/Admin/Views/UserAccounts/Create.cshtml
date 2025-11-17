@@ -1,0 +1,70 @@
+﻿@model WebApplication1.Models.UserAccount
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Tạo tài khoản Admin</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Thông tin tài khoản</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <!-- Username -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.Username, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+            @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.PasswordEncrypted, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.PasswordFor(model => model.PasswordEncrypted, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+            @Html.ValidationMessageFor(model => model.PasswordEncrypted, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Role (Dropdown) -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.UserRole, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(
+                model => model.UserRole,
+                (SelectList)ViewBag.RoleList,         // key phải giống ViewBag.RoleList
+                "-- Chọn vai trò --",
+                new { @class = "form-control" }
+            )
+            @Html.ValidationMessageFor(model => model.UserRole, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <!-- RegisteredAt: thông báo, không cho nhập -->
+    <div class="form-group">
+        <label class="control-label col-md-2">Ngày đăng ký</label>
+        <div class="col-md-10">
+            <p class="form-control-static">
+                Sẽ tự động ghi nhận thời gian hiện tại khi tạo tài khoản.
+            </p>
+        </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Tạo mới" class="btn btn-primary" />
+            @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+</div>
+}

@@ -1,0 +1,44 @@
+﻿@model IEnumerable<WebApplication1.Models.Customer>
+
+@{
+    ViewBag.Title = "Quản lý khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Danh sách khách hàng</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã KH</th>
+            <th>Tên khách hàng</th>
+            <th>Tài khoản</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th>Địa chỉ</th>
+            <th>Số đơn hàng</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CustomerID</td>
+                <td>@c.CustomerName</td>
+                <td>@c.Username</td>
+                <td>@c.CustomerEmail</td>
+                <td>@c.CustomerPhone</td>
+                <td>@c.CustomerAddress</td>
+                <td>@(c.Orders != null ? c.Orders.Count : 0)</td>
+                <td>
+                    @Html.ActionLink(
+                        "Chi tiết",
+                        "Details",
+                        new { id = c.CustomerID },
+                        new { @class = "btn btn-primary btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

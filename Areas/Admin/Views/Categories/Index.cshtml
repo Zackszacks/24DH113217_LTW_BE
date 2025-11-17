@@ -1,0 +1,40 @@
+﻿@model IEnumerable<WebApplication1.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success text-white p-2">DANH SÁCH DANH MỤC</h2>
+
+<table class="table table-bordered table-striped table-hover mt-3">
+    <thead class="bg-success text-white">
+        <tr>
+            <th class="col-md-8">
+                @*Html.DisplayNameFor(model => model.First().CategoryName) *@
+                TÊN DANH MỤC
+            </th>
+
+            <th class="col-md-4">Thao tác</th>
+            <th class="col-md-2">Số lượng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.CategoryID }, new { @class = "btn btn-primary btn-sm" })
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryID }, new { @class = "btn btn-danger btn-sm", onclick = "return confirm('Bạn có chắc muốn xóa danh mục này không?');" })
+                </td>
+                <td>@item.Products.Count()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-success" })
+</p>

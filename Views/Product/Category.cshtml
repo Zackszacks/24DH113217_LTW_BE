@@ -1,0 +1,69 @@
+﻿@model WebApplication1.Models.ViewModel.CategoryProductVM
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = "Danh mục: " + Model.CategoryName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@Model.CategoryName</h2>
+
+<!-- FORM TÌM KIẾM TRONG CATEGORY -->
+@using (Html.BeginForm("Category", "Product", FormMethod.Get))
+{
+    <input type="hidden" name="id" value="@Model.CategoryID" />
+
+    <input type="text"
+           name="searchTerm"
+           value="@Model.SearchTerm"
+           placeholder="Tìm trong danh mục này..."
+           class="form-control"
+           style="max-width:320px; display:inline-block;" />
+
+    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+}
+
+<hr />
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <div class="product-grid">
+        @foreach (var p in Model.Products)
+        {
+            <div class="product-card">
+                <img src="@Url.Content(p.ProductImage ?? "/Content/images/no-image.png")"
+                     alt="@p.ProductName" />
+
+                <div class="p-name">@p.ProductName</div>
+                <div class="p-price">@String.Format("{0:N0} đ", p.ProductPrice)</div>
+                <div class="p-stock">Còn lại: @p.AvailableStock sản phẩm</div>
+
+                <div class="p-actions">
+                    @Html.ActionLink("Chi tiết", "Details", "Product",
+                        new { id = p.ProductID },
+                        new { @class = "btn btn-sm btn-outline-primary" })
+
+                    @Html.ActionLink("Mua ngay", "AddToCart", "Cart",
+                        new { productId = p.ProductID, quantity = 1 },
+                        new { @class = "btn btn-sm btn-success" })
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="pagination-container">
+        @Html.PagedListPager(
+            Model.Products,
+            page => Url.Action("Category", "Product",
+                new
+                     {
+                         id = Model.CategoryID,
+                      searchTerm = Model.SearchTerm,
+                      page
+                     }))
+    </div>
+}
+else
+{
+    <p>Không có sản phẩm nào phù hợp trong danh mục này.</p>
+}

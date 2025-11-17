@@ -1,0 +1,67 @@
+﻿@model WebApplication1.Models.Cart
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Thanh toán đơn hàng</h2>
+
+@if (Model == null || Model.CartItems == null || !Model.CartItems.Any())
+{
+    <div class="alert alert-danger">Giỏ hàng rỗng.</div>
+    return;
+}
+
+<!-- THÔNG TIN KHÁCH HÀNG -->
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>Thông tin khách hàng</strong></div>
+    <div class="panel-body">
+        <p><strong>Họ tên:</strong> @Model.Customer.CustomerName</p>
+        <p><strong>Điện thoại:</strong> @Model.Customer.CustomerPhone</p>
+        <p><strong>Email:</strong> @Model.Customer.CustomerEmail</p>
+        <p><strong>Địa chỉ:</strong> @Model.Customer.CustomerAddress</p>
+    </div>
+</div>
+
+<!-- DANH SÁCH SẢN PHẨM -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th width="100">Số lượng</th>
+            <th width="120">Đơn giá</th>
+            <th width="140">Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.CartItems)
+        {
+            <tr>
+                <td>
+                    <img src="@Url.Content(item.Product.ProductImage)" style="height:60px;margin-right:10px;" />
+                    @item.Product.ProductName
+                </td>
+                <td class="text-center">@item.Quantity</td>
+                <td class="text-right">@item.UnitPrice.ToString("N0") đ</td>
+                <td class="text-right">@((item.UnitPrice * item.Quantity).ToString("N0")) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- TỔNG TIỀN -->
+<div class="text-right">
+    <h3 style="color:red;">
+        Tổng cộng: @Model.CartItems.Sum(p => p.UnitPrice * p.Quantity).ToString("N0") đ
+    </h3>
+</div>
+
+<!-- NÚT XÁC NHẬN -->
+@using (Html.BeginForm("CheckoutConfirm", "Cart", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-success btn-lg">
+        Xác nhận thanh toán
+    </button>
+    <a href="@Url.Action("Index", "Cart")" class="btn btn-default btn-lg">Quay lại giỏ hàng</a>
+}

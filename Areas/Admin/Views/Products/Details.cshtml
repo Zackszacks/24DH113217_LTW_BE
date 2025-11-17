@@ -1,0 +1,32 @@
+﻿@model WebApplication1.Models.Product
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success">CHỈNH SỬA</h2>
+
+@using (Html.BeginForm("Edit", "Products", FormMethod.Post,
+    new { area = "Admin", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Sản phẩm</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @Html.HiddenFor(model => model.ProductID)
+
+        @Html.Partial("PVCreateEditProduct", Model)
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Xác nhận" class="btn btn-primary" />
+                @Html.ActionLink("Quay lại danh sách", "Index", null,
+                    new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+}

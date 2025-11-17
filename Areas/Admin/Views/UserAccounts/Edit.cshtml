@@ -1,0 +1,225 @@
+﻿@model WebApplication1.Models.UserAccount
+
+@{
+    ViewBag.Title = "Chỉnh sửa tài khoản Admin";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<head>
+    <style>
+        /* Form Group - Mỗi field là một card riêng */
+        .form-group {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+            .form-group:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
+            }
+
+        /* Label */
+        .control-label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Remove Bootstrap columns */
+        .col-md-2,
+        .col-md-10,
+        .col-md-offset-2 {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Input Fields */
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            outline: none;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+            .form-control:focus {
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+                transform: translateY(-1px);
+            }
+
+        /* Static Text (readonly fields) */
+        .form-control-static {
+            padding: 14px 18px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            color: #64748b;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            margin: 0;
+        }
+
+        /* Validation Messages */
+        .text-danger {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .validation-summary-errors {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            color: #991b1b;
+        }
+
+            .validation-summary-errors ul {
+                margin: 0;
+                padding-left: 20px;
+            }
+
+        /* Buttons Container */
+        .form-group:last-child {
+            background: transparent;
+            box-shadow: none;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+            .form-group:last-child:hover {
+                transform: none;
+            }
+
+        /* Primary Button (Lưu) */
+        .btn-primary {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn-primary:active {
+                transform: translateY(-1px);
+            }
+
+        /* Default Button (Quay lại) */
+        .btn-default {
+            padding: 14px 40px;
+            background: white;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-default:hover {
+                background: #f8fafc;
+                border-color: #cbd5e1;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                color: #334155;
+            }
+    </style>
+</head>
+<h2>Chỉnh sửa tài khoản Admin</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Thông tin tài khoản</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    @Html.HiddenFor(model => model.Username)
+
+    <!-- Username: chỉ hiển thị, không cho sửa -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Username</p>
+        </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.PasswordEncrypted, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.PasswordFor(model => model.PasswordEncrypted, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.PasswordEncrypted, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.UserRole, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(
+                model => model.UserRole,
+                (SelectList)ViewBag.RoleList,
+                "-- Chọn vai trò --",
+                new { @class = "form-control" }
+            )
+            @Html.ValidationMessageFor(model => model.UserRole, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <!-- RegisteredAt: hiển thị readonly -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.RegisteredAt, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">
+                @Model.RegisteredAt
+            </p>
+            @Html.HiddenFor(m => m.RegisteredAt)
+        </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Lưu thay đổi" class="btn btn-primary" />
+            @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+</div>
+}

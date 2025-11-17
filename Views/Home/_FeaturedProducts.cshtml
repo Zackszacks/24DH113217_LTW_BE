@@ -1,0 +1,75 @@
+﻿@model IEnumerable<WebApplication1.Models.Product>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Không có sản phẩm nổi bật.</p>
+}
+else
+{
+    var list = Model.ToList();
+    <div class="hp-slider" id="featured-slider">
+        <div class="hp-slides">
+            @for (int i = 0; i < list.Count; i++)
+            {
+                var p = list[i];
+                <div class="hp-slide @(i == 0 ? "active" : "")">
+                    <div class="hp-slide-inner">
+                        <img src="@Url.Content(p.ProductImage ?? "/Content/images/no-image.png")"
+                             alt="@p.ProductName" />
+
+                        <div class="hp-slide-info">
+                            <h4>@p.ProductName</h4>
+                            <p class="price">@String.Format("{0:N0} đ", p.ProductPrice)</p>
+                            <p>Còn lại: @p.AvailableStock sản phẩm</p>
+
+                            @Html.ActionLink("Chi tiết", "Details", "Product",
+                                new { id = p.ProductID },
+                                new { @class = "btn btn-outline-primary btn-sm" })
+
+                            @Html.ActionLink("Mua ngay", "AddToCart", "Cart",
+                                new { productId = p.ProductID, quantity = 1 },
+                                new { @class = "btn btn-success btn-sm" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <button type="button" class="hp-slider-btn prev">&lt;</button>
+        <button type="button" class="hp-slider-btn next">&gt;</button>
+    </div>
+
+    <script>
+        (function () {
+            var slider = document.getElementById('featured-slider');
+            if (!slider) return;
+
+            var slides = slider.querySelectorAll('.hp-slide');
+            var index = 0;
+
+            function showSlide(i) {
+                for (var j = 0; j < slides.length; j++) {
+                    slides[j].classList.remove('active');
+                }
+                slides[i].classList.add('active');
+            }
+
+            slider.querySelector('.hp-slider-btn.prev').addEventListener('click', function () {
+                index = (index - 1 + slides.length) % slides.length;
+                showSlide(index);
+            });
+
+            slider.querySelector('.hp-slider-btn.next').addEventListener('click', function () {
+                index = (index + 1) % slides.length;
+                showSlide(index);
+            });
+
+            // Auto slide
+            setInterval(function () {
+                index = (index + 1) % slides.length;
+                showSlide(index);
+            }, 5000);
+        })();
+    </script>
+}
+

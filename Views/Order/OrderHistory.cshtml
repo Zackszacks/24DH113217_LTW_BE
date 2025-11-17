@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WebApplication1.Models.Order>
+@{
+    ViewBag.Title = "Lịch sử giao dịch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Lịch sử giao dịch</h2>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <p>Bạn chưa có giao dịch nào.</p>
+    }
+    else
+    {
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td>#@o.OrderID</td>
+                        <td>@o.OrderDate</td>
+                        <td>@String.Format("{0:N0} đ", o.TotalAmount)</td>
+                        <td>@o.PaymentStatus</td>
+
+                        <td>
+                            <a href="@Url.Action("OrderDetail", "Cart", new { id = o.OrderID })"
+                               class="btn btn-sm btn-info">
+                                Xem chi tiết
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

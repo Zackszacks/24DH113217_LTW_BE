@@ -1,0 +1,44 @@
+﻿@model IEnumerable<WebApplication1.Models.Order>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ngày đặt hàng</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái thanh toán</th>
+            <th>Địa chỉ giao hàng</th>
+            <th>Trạng thái xử lý</th>
+            <th>Khách hàng</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "Không có")</td>
+                    <td>@String.Format("{0:N0} đ", item.TotalAmount)</td>
+                    <td>@item.PaymentStatus</td>
+                    <td>@item.ShippingAddress</td>
+                    <td>@item.ProcessingStatus</td>
+                    <td>@item.Customer?.CustomerName</td>
+                    <td>
+                        @Html.ActionLink("Chi tiết", "Details",
+                                         "Orders",
+                                         new { area = "Admin", id = item.OrderID },
+                                         new { @class = "btn btn-info btn-sm" })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">Không có đơn hàng nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
